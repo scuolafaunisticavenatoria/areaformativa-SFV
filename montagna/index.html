@@ -1407,17 +1407,25 @@ function apriCrediti(){
    Ogni scheda: visibile (sì/no) e scaricabile (sì/no), decisi dall'amministratore.
    Le schede non scaricabili si leggono nel lettore interno (pdf.js), senza
    pulsante per salvarle. Le schede nascoste non arrivano proprio ai cacciatori. */
+const BIO_FISSE=[
+  {id:'vn-capriolo',specie:'capriolo',titolo:'Scheda biometrica di prelievo · Regione Veneto',descrizione:'Allegato C al Decreto regionale n. 755 del 19/08/2022. Da compilare al controllo del capo abbattuto.',url:'schede/veneto-capriolo.pdf'},
+  {id:'vn-camoscio',specie:'camoscio',titolo:'Scheda biometrica di prelievo · Regione Veneto',descrizione:'Allegato F al Decreto regionale n. 755 del 19/08/2022. Da compilare al controllo del capo abbattuto.',url:'schede/veneto-camoscio.pdf'},
+  {id:'vn-cervo',specie:'cervo',titolo:'Scheda biometrica di prelievo · Regione Veneto',descrizione:'Allegato N al Decreto regionale n. 755 del 19/08/2022. Da compilare al controllo del capo abbattuto.',url:'schede/veneto-cervo.pdf'},
+  {id:'vn-muflone',specie:'muflone',titolo:'Scheda biometrica di prelievo · Regione Veneto',descrizione:'Allegato I al Decreto regionale n. 755 del 19/08/2022. Da compilare al controllo del capo abbattuto.',url:'schede/veneto-muflone.pdf'},
+  {id:'vn-cinghiale',specie:'cinghiale',titolo:'Scheda informativa e di abbattimento · Regione Veneto',descrizione:'Piano di eradicazione del cinghiale: dati dell\'abbattimento, misure e destinazione della carcassa.',url:'schede/veneto-cinghiale.pdf'},
+  {id:'ulss2-trichinella',specie:'cinghiale',titolo:'Campioni per la Trichinella all\'ULSS 2',descrizione:'Procedura ULSS 2 Marca Trevigiana: verbale di consegna dei campioni (esempio compilato) ed email di notifica dell\'abbattimento da inviare entro 12 ore.',url:'schede/ulss2-campioni-trichinella.pdf'},
+].map(x=>({...x,visibile:true,scaricabile:true,fissa:true,ms:0}));
 const BIO_GRUPPI=[
   {id:'ungulati', nome:'Ungulati', specie:['camoscio','muflone','stambecco','cervo','capriolo','daino','cinghiale']},
   {id:'tetraonidi', nome:'Galliformi alpini', specie:['fagiano-monte','gallo-cedrone','pernice-bianca','francolino','coturnice']},
 ];
-let BIO=[], bioSpecie=null;
+let BIO=[...BIO_FISSE], bioSpecie=null;
 function caricaBiometria(){
   const q=isAdmin?db.collection('app_biometria'):db.collection('app_biometria').where('visibile','==',true);
   q.onSnapshot(snap=>{
-    BIO=snap.docs.map(d=>({id:d.id,...d.data()})).map(x=>({...x,ms:tsMs(x.creatoIl)})).sort((a,b)=>b.ms-a.ms);
+    BIO=[...BIO_FISSE,...snap.docs.map(d=>({id:d.id,...d.data()})).map(x=>({...x,ms:tsMs(x.creatoIl)})).sort((a,b)=>b.ms-a.ms)];
     renderBio(); renderHomeTiles();
-  },err=>{ console.warn('biometria',err); BIO=[]; renderBio(err); });
+  },err=>{ console.warn('biometria',err); BIO=[...BIO_FISSE]; renderBio(); renderHomeTiles(); });
 }
 function renderBio(err){
   if(!$('bio-body')) return;
@@ -1447,7 +1455,7 @@ function renderBioSpecie(){
     (l.length?l.map(b=>`<div class="doc bio-doc ${b.visibile?'':'nascosta'}"><div class="ic"><i class="ti ti-file-type-pdf"></i></div><div class="bd"><div class="tt">${esc(b.titolo)}</div>${b.descrizione?`<div class="ds">${esc(b.descrizione)}</div>`:''}
         <div class="mt">${b.scaricabile?'<span class="tag ok"><i class="ti ti-download"></i> Scaricabile</span>':'<span class="tag"><i class="ti ti-eye"></i> Solo consultazione</span>'}${isAdmin&&!b.visibile?'<span class="tag no"><i class="ti ti-eye-off"></i> Nascosta ai cacciatori</span>':''}</div>
         <div class="acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" style="width:auto" onclick="leggiPdf('${b.id}')"><i class="ti ti-book-2"></i> Consulta</button>${b.scaricabile?`<a class="btn btn-soft btn-sm" href="${esc(b.url)}" target="_blank" rel="noopener"><i class="ti ti-download"></i> Scarica</a>`:''}
-        ${isAdmin?`<button class="btn btn-ghost btn-sm" onclick="toggleBio('${b.id}','visibile')" title="Visibile ai cacciatori"><i class="ti ${b.visibile?'ti-eye':'ti-eye-off'}"></i> ${b.visibile?'Visibile':'Nascosta'}</button><button class="btn btn-ghost btn-sm" onclick="toggleBio('${b.id}','scaricabile')"><i class="ti ${b.scaricabile?'ti-download':'ti-download-off'}"></i> ${b.scaricabile?'Scaricabile':'Non scaricabile'}</button><button class="btn btn-ghost btn-sm" onclick="editBio('${b.id}')" aria-label="Modifica"><i class="ti ti-pencil"></i></button><button class="btn btn-danger btn-sm" onclick="delBio('${b.id}')" aria-label="Elimina"><i class="ti ti-trash"></i></button>`:''}</div></div></div>`).join('')
+        ${isAdmin&&!b.fissa?`<button class="btn btn-ghost btn-sm" onclick="toggleBio('${b.id}','visibile')" title="Visibile ai cacciatori"><i class="ti ${b.visibile?'ti-eye':'ti-eye-off'}"></i> ${b.visibile?'Visibile':'Nascosta'}</button><button class="btn btn-ghost btn-sm" onclick="toggleBio('${b.id}','scaricabile')"><i class="ti ${b.scaricabile?'ti-download':'ti-download-off'}"></i> ${b.scaricabile?'Scaricabile':'Non scaricabile'}</button><button class="btn btn-ghost btn-sm" onclick="editBio('${b.id}')" aria-label="Modifica"><i class="ti ti-pencil"></i></button><button class="btn btn-danger btn-sm" onclick="delBio('${b.id}')" aria-label="Elimina"><i class="ti ti-trash"></i></button>`:''}</div></div></div>`).join('')
     :`<div class="empty"><i class="ti ti-ruler-measure"></i><b>Nessuna scheda per ora</b>${isAdmin?'Carica la prima scheda con il pulsante qui sopra.':'La Scuola pubblicherà qui le schede biometriche di questa specie.'}</div>`)+
     `<button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="chiudiBioSpecie()"><i class="ti ti-arrow-left"></i> Tutte le specie</button>`;
 }
