@@ -897,6 +897,10 @@ h1,h2,h3,.font-display{font-family:var(--font-display)}
 @media(min-width:861px) and (max-width:1380px){.sfv-motto{display:none!important}}
 @media(max-width:860px){.sfv-phone-logos{display:flex;gap:6px;align-items:center;flex-shrink:0}.sfv-phone-logos img{height:36px}.sfv-phone-logos img:first-child{width:36px;border-radius:50%}.topbar .topbar-title{display:none}.sfv-phone-logos{margin-right:auto}}
 /* Studente */
+.sfv-chat{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;background:#F29100;color:#fff;border:0;border-radius:999px;padding:9px 20px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(242,145,0,.4)}
+.sfv-chat:hover{background:#D97F00}.sfv-chat i{font-size:18px}
+.sfv-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+@media(max-width:560px){.sfv-chat{padding:7px 12px;font-size:12px}}
 #view-s-dash .sfv-stat{cursor:pointer}
 .sfv-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
 .sfv-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:6px;box-shadow:var(--shadow-md)}
@@ -10839,7 +10843,7 @@ async function _checkPwdResetToken(){
       </div>
       <div class="sfv-h"><span><i class="ti ti-book"></i> I miei corsi</span><button class="sfv-pill" data-go="s-home">Tutti i corsi →</button></div>
       <div class="sfv-cards">${info.map((x,i)=>`<div class="sfv-card"><div class="ph" style="background-image:${foto(x.c.id)}"></div><div class="tx">
-          <h5>${esc(x.c.name)}</h5>
+          <div class="sfv-title"><h5>${esc(x.c.name)}</h5>${chatBtn(x.c.id)}</div>
           <div class="sfv-state"><em style="background:${x.stato[1]}">${x.stato[0]}</em><span>${x.pct}% completato</span></div>
           <div class="sfv-prog"><u><s style="width:${x.pct}%"></s></u></div>
           <div class="sfv-foot"><span><i class="ti ti-clock"></i> Scadenza: ${dataIt(x.c)}</span>
@@ -10860,7 +10864,21 @@ async function _checkPwdResetToken(){
     vProf.innerHTML=`<div class="sfv-list">${[['Nome',u.nome],['Cognome',u.cognome],['Email',u.email],['Telefono',u.telefono||u.cellulare],['Comune',u.comune]]
       .filter(r=>r[1]).map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`;
   }
-  new MutationObserver(drawStudent).observe(list,{childList:true});
+  /* Pulsante "Chatta": gruppo del corso se esiste, altrimenti segreteria */
+  const chatBtn=id=>`<button type="button" class="sfv-chat" data-chat="${id}"><i class="ti ti-message-circle"></i> Chatta</button>`;
+  async function chatCorso(id){
+    const c=CORSI.find(x=>x.id===id);
+    let gruppo=null;
+    try{const d=await db.collection('group_chats').doc(id).get(); if(d.exists&&d.data().active&&canAccessGroup(currentUser.tableId,id)) gruppo=d.data();}catch(_){}
+    nav('s-chat');
+    if(gruppo){sStudentChatTab('groups',$('#stab-groups'));openStudentGroup(id,gruppo.courseName||c.name);}
+  }
+  content.addEventListener('click',e=>{const b=e.target.closest('[data-chat]'); if(b) chatCorso(b.dataset.chat);});
+  new MutationObserver(()=>{
+    list.querySelectorAll('.s-course-card[data-cid]').forEach(card=>{
+      if(!card.querySelector('[data-chat]')) card.firstElementChild.insertAdjacentHTML('beforeend',chatBtn(card.dataset.cid));});
+    drawStudent();
+  }).observe(list,{childList:true});
   const _role=window.applyRole;
   window.applyRole=function(role){_role(role);
     const nome=currentUser?`${currentUser.nome||''} ${currentUser.cognome||''}`.trim():'';
