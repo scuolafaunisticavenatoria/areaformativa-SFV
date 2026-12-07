@@ -799,6 +799,123 @@ h1,h2,h3,.font-display{font-family:var(--font-display)}
 
 
 </style>
+<!-- ══════════ NUOVA GRAFICA (dicembre 2026) ══════════ -->
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+<style id="sfv-restyle">
+:root{--bg:#FAF6E9;--surface:#FFFDF7;--border:#E6E0C8;--border-light:#EEE9D5;--font-display:'DM Sans',sans-serif;--g1:#0F3311;--g2:#1F5C22;--g3:#3E8E3A}
+#shell{position:relative}
+.sfv-brand,.sfv-motto,.sfv-bell,.sfv-side-art,#sfv-admin-home,#sfv-student-tiles .none{display:none}
+.sidebar{width:230px;background:linear-gradient(180deg,#0B2A0D 0%,#12400F 55%,#0B2A0D 100%);border-right:0;overflow-y:auto}
+.sidebar::before,.sidebar::after,.sidebar-logo,.sidebar-label{display:none!important}
+.sidebar-foot{order:-1;margin:0;flex-direction:column;text-align:center;gap:6px;border:0;padding:14px 12px 10px}
+.sidebar-foot .av{width:52px;height:52px;font-size:18px;background:var(--g3)!important}
+.sidebar-foot>div{flex:none!important;max-width:100%}
+.sidebar-foot #sb-name{font-size:14px!important;color:#fff!important}
+.sidebar-foot #sb-badge{color:rgba(255,255,255,.7)!important}
+.sidebar-foot button{display:none}
+.nav-item{color:#fff;font-size:14px;padding:11px 16px;border-radius:10px}
+.nav-item i{font-size:19px}
+.nav-item.active{background:linear-gradient(90deg,#2E7D32,#276B2B);font-weight:600}
+.nav-item.active::before{background:#E7C54A;height:70%;left:0}
+.sfv-side-art{display:block;margin-top:auto;text-align:center;color:#fff;padding-bottom:16px;flex-shrink:0}
+.sfv-side-art img{width:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%)}
+.sfv-side-art b{display:block;font-size:14px;line-height:1.3;margin-top:8px}
+.sfv-side-art span{font-family:'Kaushan Script',cursive;font-size:12px;opacity:.9}
+.topbar{height:74px;border:0;justify-content:flex-end;
+  background:linear-gradient(90deg,rgba(250,246,233,.96) 0%,rgba(250,246,233,.55) 40%,rgba(250,246,233,0) 62%),
+  url(/grafica/capriolo-testata.webp) right 35%/auto 190% no-repeat,url(/grafica/bosco-testata.jpg) center/cover}
+.topbar-title{flex:0 1 auto;margin-right:auto;background:rgba(255,253,247,.94);padding:7px 16px;border-radius:999px;color:var(--g1);font-weight:700}
+.topbar-title::before{display:none}
+.topbar .btn,.sfv-bell{background:rgba(255,253,247,.95);border-color:transparent}
+.btn-primary,.btn-assign{background:var(--g2);border-color:var(--g2);border-radius:999px}
+.content{background:var(--bg)}
+.section-head h3{color:var(--g1);font-weight:700}
+.s-course-card,.dash-nav-card,.metric{border-radius:14px}
+@media(min-width:861px){
+  .sfv-brand{display:flex;position:absolute;left:0;top:0;z-index:20;width:560px;height:74px;align-items:center;gap:14px;padding-left:16px;background:var(--bg);border-radius:0 0 70% 0/0 0 100% 0;pointer-events:none}
+  .sfv-brand img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+  .sfv-brand b{font-size:21px;line-height:1.12;color:var(--g1);font-weight:700;letter-spacing:.01em}
+  .sidebar{padding-top:76px}
+  .topbar-title{margin-left:340px}
+  body[data-view=dashboard] .topbar,body[data-view=s-home] .topbar{height:150px;align-items:flex-start;padding-top:14px}
+  body[data-view=dashboard] .sfv-brand,body[data-view=s-home] .sfv-brand{height:108px;width:430px}
+  body[data-view=dashboard] .sfv-brand img,body[data-view=s-home] .sfv-brand img{width:84px;height:84px}
+  body[data-view=dashboard] .sidebar,body[data-view=s-home] .sidebar{padding-top:112px}
+  body[data-view=dashboard] .topbar-title,body[data-view=s-home] .topbar-title{display:none}
+  body[data-view=dashboard] .sfv-motto,body[data-view=s-home] .sfv-motto{display:block;margin:12px auto 0 220px;font-family:'Kaushan Script',cursive;font-size:27px;color:var(--g1);transform:rotate(-3deg);border-bottom:3px solid var(--g2);border-radius:0 0 50% 40%;white-space:nowrap;text-shadow:0 0 12px #FAF6E9,0 0 12px #FAF6E9}
+  .sfv-bell{display:inline-flex;align-items:center;justify-content:center;position:relative;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;font-size:19px;color:var(--g1);flex-shrink:0}
+  .sfv-bell b{position:absolute;top:-4px;right:-4px;background:#D93025;color:#fff;font-size:10px;border-radius:99px;padding:1px 6px}
+}
+@media(min-width:861px) and (max-width:1250px){.sfv-motto{display:none!important}}
+/* Dashboard */
+#sfv-admin-home{display:block}
+.sfv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.sfv-stat{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:16px;cursor:pointer;box-shadow:var(--shadow-md);text-align:left;font-family:inherit;color:var(--g1)}
+.sfv-stat>i:first-child{width:56px;height:56px;border-radius:50%;background:#E3EFD8;display:flex;align-items:center;justify-content:center;font-size:29px;flex-shrink:0}
+.sfv-stat span{flex:1;font-size:13px}.sfv-stat b{display:block;font-size:26px}
+.sfv-row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:20px}
+.sfv-panel{background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow-sm);min-width:0}
+.sfv-panel h4,.sfv-h{font-size:18px;color:var(--g1);display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.sfv-h{justify-content:space-between;font-weight:700}
+.sfv-chart{height:180px;position:relative}
+.sfv-note{display:flex;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--border-light);cursor:pointer;font-size:13px}
+.sfv-note i{width:13px;height:13px;border-radius:50%;flex-shrink:0}.sfv-note div{flex:1}.sfv-note small{display:block;color:var(--text-secondary)}
+.sfv-pill{font-size:13px;font-weight:700;background:#E3EFD8;color:var(--g1);border:0;border-radius:999px;padding:7px 16px;cursor:pointer;font-family:inherit}
+.sfv-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:20px}
+.sfv-tile{background:var(--surface);border:1px solid var(--border-light);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-md);display:flex;flex-direction:column}
+.sfv-photo{height:96px;background-size:cover;background-position:center}
+.sfv-tile>div:last-child{padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sfv-tile b{font-size:15px;color:var(--ink)}
+.sfv-prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:auto}
+.sfv-prog u{flex:1;height:8px;background:#E8E6DA;border-radius:9px;overflow:hidden}.sfv-prog u s{display:block;height:100%;background:var(--g3);border-radius:9px}
+.sfv-go{align-self:center;background:var(--g1);color:#fff;border:0;border-radius:999px;padding:7px 30px;font-weight:600;cursor:pointer;font-family:inherit}
+.sfv-claim{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#F6E7B4,#FBF3D6,#EFE6B8);border-radius:14px;padding:16px 22px;margin-bottom:22px;color:var(--g1)}
+.sfv-claim>i{font-size:40px;color:#D99A16}.sfv-claim b{display:block;font-size:18px}.sfv-claim span{font-size:13px}
+@media(max-width:1100px){.sfv-stats{grid-template-columns:repeat(2,1fr)}.sfv-row{grid-template-columns:1fr}}
+@media(max-width:860px){.sfv-side-art{display:none}.sfv-stats{gap:10px}.sfv-stat{padding:10px;gap:9px}.sfv-stat>i:first-child{width:40px;height:40px;font-size:21px}.sfv-stat>.ti-chevron-right{display:none}.sfv-stat b{font-size:20px}
+ .sfv-tiles{grid-template-columns:1fr 1fr;gap:10px}.sfv-photo{height:70px}.sfv-tile>div:last-child{padding:8px 10px 10px}.sfv-go{padding:6px 18px}
+ .topbar{justify-content:flex-start}.topbar-title{margin-right:auto;font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Loghi Scuola + Cal Resana */
+.sfv-brand .cr{width:auto!important;height:54px!important;border-radius:0!important;margin-left:4px}
+.sfv-phone-logos{display:none}
+.sfv-user{display:none}
+@media(min-width:861px){
+  body[data-view=dashboard] .sfv-brand,body[data-view=s-home] .sfv-brand,body[data-view=s-dash] .sfv-brand{width:510px}
+  body[data-view=dashboard] .sfv-brand .cr,body[data-view=s-home] .sfv-brand .cr,body[data-view=s-dash] .sfv-brand .cr{height:82px!important}
+  body[data-view=s-dash] .topbar{height:150px;align-items:flex-start;padding-top:14px}
+  body[data-view=s-dash] .sfv-brand{height:108px}
+  body[data-view=s-dash] .sfv-brand img:first-child{width:84px;height:84px}
+  body[data-view=s-dash] .sidebar{padding-top:112px}
+  body[data-view=s-dash] .topbar-title{display:none}
+  body[data-view=s-dash] .sfv-motto{display:block;margin:12px auto 0 300px;font-family:'Kaushan Script',cursive;font-size:27px;color:var(--g1);transform:rotate(-3deg);border-bottom:3px solid var(--g2);border-radius:0 0 50% 40%;white-space:nowrap;text-shadow:0 0 12px #FAF6E9,0 0 12px #FAF6E9}
+  body[data-view=dashboard] .sfv-motto,body[data-view=s-home] .sfv-motto{margin-left:300px}
+  .topbar-title{margin-left:420px}
+  .sfv-user{display:flex;align-items:center;gap:8px;background:rgba(255,253,247,.95);border:0;border-radius:999px;padding:4px 14px 4px 4px;font:700 13px 'DM Sans',sans-serif;color:var(--ink);cursor:pointer;flex-shrink:0}
+  .sfv-user i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--g1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+  body.role-student .topbar>[title=Esci]{display:none}
+}
+@media(min-width:861px) and (max-width:1380px){.sfv-motto{display:none!important}}
+@media(max-width:860px){.sfv-phone-logos{display:flex;gap:6px;align-items:center;flex-shrink:0}.sfv-phone-logos img{height:36px}.sfv-phone-logos img:first-child{width:36px;border-radius:50%}.topbar .topbar-title{display:none}.sfv-phone-logos{margin-right:auto}}
+/* Studente */
+#view-s-dash .sfv-stat{cursor:pointer}
+.sfv-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.sfv-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:6px;box-shadow:var(--shadow-md)}
+.sfv-card .ph{width:34%;max-width:220px;min-height:160px;border-radius:10px;background-size:cover;background-position:center;flex-shrink:0}
+.sfv-card .tx{flex:1;display:flex;flex-direction:column;gap:9px;padding:12px 12px 8px 0;min-width:0}
+.sfv-card h5{font-size:18px;color:var(--ink);line-height:1.2}
+.sfv-state{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}
+.sfv-state em{font-style:normal;font-weight:700;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;background:#1E8E3E}
+.sfv-card .sfv-prog u{height:11px}
+.sfv-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;font-size:12px;flex-wrap:wrap}
+.sfv-foot .sfv-go{border-radius:10px;padding:9px 22px;margin-left:auto}
+.sfv-claim.studente{background:url(/grafica/percorso.jpg) right center/cover,#F8EDC4}
+.sfv-list{background:var(--surface);border:1px solid var(--border-light);border-radius:14px;padding:6px 18px;max-width:760px}
+.sfv-list>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border-light);font-size:14px;flex-wrap:wrap}
+.sfv-list>div:last-child{border:0}
+@media(max-width:1200px){.sfv-cards{grid-template-columns:1fr}}
+@media(max-width:560px){.sfv-card{gap:10px}.sfv-card .ph{width:30%;min-height:130px}.sfv-card h5{font-size:15px}.sfv-card .tx{padding:8px 8px 6px 0;gap:7px}}
+</style>
+
 
 <!-- ══════════════════ LOGIN SCREEN ══════════════════ -->
 <!-- Schermata di caricamento Firebase -->
@@ -2500,6 +2617,7 @@ async function saveCorsiToStorage(){
 const _contenutiCache={};
 async function _syncContenuti(){
   if(!currentUser||currentUser.role!=='admin') return;
+    $('#sb-av').textContent=(currentUser.nome+' '+(currentUser.cognome||'')).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
   const ops=[];
   CORSI.forEach(c=>{
     const base={ name:c.name, lessons:c.lessons||[] };
@@ -5142,6 +5260,7 @@ function _publicCertData(certNum, studentName, courseName, issuedAtISO, valid){
 // ADMIN: crea le schede pubbliche mancanti per gli attestati già emessi
 async function _backfillPublicCerts(){
   if(!currentUser||currentUser.role!=='admin') return;
+    $('#sb-av').textContent=(currentUser.nome+' '+(currentUser.cognome||'')).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
   try{
     const [cs,vs]=await Promise.all([db.collection('certificates').get(), db.collection('verifica').get()]);
     const have=new Set(vs.docs.map(d=>d.id));
@@ -9165,6 +9284,7 @@ function _hideDriveBkBanner(){ const b=document.getElementById('drivebk-banner')
 
 async function checkDriveBackupDue(){
   if(!currentUser||currentUser.role!=='admin') return;
+    $('#sb-av').textContent=(currentUser.nome+' '+(currentUser.cognome||'')).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
   let lastISO=null;
   try{ const s=await db.collection('config').doc('driveBackup').get(); if(s.exists) lastISO=s.data().lastISO; }catch(_){}
   const due = !lastISO || (Date.now()-new Date(lastISO).getTime()) > DRIVEBK_DAYS*86400000;
@@ -9176,6 +9296,7 @@ async function checkDriveBackupDue(){
 // ── Check automatico al caricamento (solo admin) ─────────────
 async function checkAndRunAutoBackup(){
   if(!currentUser||currentUser.role!=='admin') return;
+    $('#sb-av').textContent=(currentUser.nome+' '+(currentUser.cognome||'')).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
 
   const now=new Date();
   const todayStr=now.toISOString().slice(0,10);        // "2026-06-22"
@@ -10570,5 +10691,199 @@ async function _checkPwdResetToken(){
   }
 }
 
+</script>
+<script id="sfv-restyle-js">
+/* Nuova grafica: aggiunge testata, riquadri e foto sopra le funzioni esistenti */
+(function(){
+  const $=s=>document.querySelector(s);
+  const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+  const FOTO={c01:'/grafica/corso-fagiano.jpg',c04:'/grafica/corso-cinghiale.jpg',c07:'/grafica/corso-binocolo.jpg',c08:'/grafica/corso-capriolo.jpg'};
+  const COP={c02:'montagna',c03:'neve',c05:'altana',c06:'picchio',c09:'bosco',c10:'cacciatore'};
+  const foto=id=>{const u=FOTO[id]||(COP[id]?'https://scuolafaunisticavenatoria.it/materiali/copertine/'+COP[id]+'.jpg':'');
+    return (u?"url('"+u+"'),":'')+"url('/grafica/bosco-testata.jpg')";};
+  const claim=`<div class="sfv-claim"><i class="ti ti-trophy"></i><div><b>Il tuo percorso, il nostro impegno</b><span>Formazione di qualità, per una caccia responsabile e consapevole.</span></div></div>`;
+
+  $('#shell').appendChild(el('div','sfv-brand','<img src="/grafica/emblema.jpg" alt="Scuola Faunistica Venatoria"><b>SCUOLA FAUNISTICA<br>VENATORIA</b><img class="cr" src="/grafica/logo-calresana.png" alt="Cal Resana Outdoor">'));
+  $('.sidebar').appendChild(el('div','sfv-side-art','<img src="/grafica/bosco-menu.jpg" alt=""><b>Scuola Faunistica<br>Venatoria</b><span>Formazione, passione, territorio</span>'));
+  const title=$('#topbar-title');
+  title.after(el('span','sfv-motto','Nessuno viene lasciato indietro'));
+  const bell=el('button','sfv-bell','<i class="ti ti-bell"></i>');
+  bell.title='Avvisi';
+  bell.onclick=()=>document.body.classList.contains('role-admin')?sv('pending',$('#nav-pending-item')):sv('s-chat',$('#nav-s-chat'));
+  $('.topbar').insertBefore(bell,$('#pwa-install-btn'));
+  const user=el('button','sfv-user');
+  user.onclick=()=>document.body.classList.contains('role-admin')?sv('settings',$('#nav-admin .nav-item:last-child')):sv('s-prof',$('#nav-student [data-v="s-prof"]'));
+  $('.topbar').appendChild(user);
+  title.before(el('span','sfv-phone-logos','<img src="/grafica/emblema.jpg" alt="Scuola Faunistica Venatoria"><img src="/grafica/logo-calresana.png" alt="Cal Resana Outdoor">'));
+
+  /* ── Dashboard amministratore ── */
+  const home=el('div');home.id='sfv-admin-home';
+  const dash=$('#view-dashboard');
+  const oldCards=dash.firstElementChild; oldCards.style.display='none';
+  dash.insertBefore(home,dash.firstElementChild);
+  let certN=null, certBusy=false, chart=null;
+
+  function drawAdmin(){
+    if(!currentUser||currentUser.role!=='admin') return;
+    $('#sb-av').textContent=(currentUser.nome+' '+(currentUser.cognome||'')).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
+    const studenti=USERS.filter(u=>u.role!=='admin');
+    const attesa=parseInt($('#dash-pending-count').textContent,10)||0;
+    const inScad=parseInt($('#dash-expiry-count').textContent,10)||0;
+    const nuoviMsg=parseInt($('#admin-chat-unread-badge').textContent,10)||0;
+    const stat=(go,icon,label,val)=>`<button class="sfv-stat" data-go="${go}"><i class="ti ${icon}"></i><span>${label}<b>${val}</b></span><i class="ti ti-chevron-right"></i></button>`;
+    const nota=(go,col,t,s)=>`<div class="sfv-note" data-go="${go}"><i style="background:${col}"></i><div><b>${t}</b><small>${s}</small></div><span class="ti ti-chevron-right"></span></div>`;
+    const iscritti=id=>studenti.filter(u=>((presets[u.tableId]?.courses?.length?presets[u.tableId].courses:u.courses)||[]).includes(id)).length;
+    const top=CORSI.map(c=>({c,n:iscritti(c.id)})).sort((a,b)=>b.n-a.n).slice(0,4);
+    home.innerHTML=`<div class="sfv-stats">
+        ${stat('courses','ti-school','Corsi',CORSI.length)}
+        ${stat('users','ti-users','Studenti iscritti',studenti.length)}
+        ${stat('pending','ti-user-plus','Nuove richieste',attesa)}
+        ${stat('settings','ti-award','Attestati rilasciati',certN==null?'…':certN)}
+      </div>
+      <div class="sfv-row">
+        <div class="sfv-panel"><h4><i class="ti ti-chart-bar"></i>Andamento iscrizioni · ultimi 6 mesi</h4><div class="sfv-chart"><canvas></canvas></div></div>
+        <div class="sfv-panel"><h4><i class="ti ti-speakerphone"></i>Avvisi importanti</h4>
+          ${nota('pending','#2E7D32',attesa+' richieste da attivare','Studenti in attesa di autorizzazione')}
+          ${nota('scad','#F29100',inScad+' corsi in scadenza','Vedi l\'elenco qui sotto')}
+          ${nota('admin-chat','#1565C0',nuoviMsg+' messaggi non letti','Chat con gli studenti')}
+        </div>
+      </div>
+      <div class="sfv-h"><span><i class="ti ti-book"></i> I corsi più seguiti</span><button class="sfv-pill" data-go="courses">Tutti i corsi →</button></div>
+      <div class="sfv-tiles">${top.map(x=>`<div class="sfv-tile"><div class="sfv-photo" style="background-image:${foto(x.c.id)}"></div><div><b>${x.c.name}</b><span style="font-size:13px;color:var(--text-secondary)">${x.n} iscritti</span><button class="sfv-go" data-go="courses">Apri →</button></div></div>`).join('')}</div>
+      ${claim}`;
+    home.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+      const g=b.dataset.go;
+      if(g==='scad') return $('#dash-expiry-list').scrollIntoView({behavior:'smooth',block:'center'});
+      const idx={pending:1,users:2,courses:3,'admin-chat':4,settings:5}[g];
+      sv(g,document.querySelectorAll('#nav-admin .nav-item')[idx]);
+    });
+    if(window.Chart){
+      const now=new Date(), mesi=[...Array(6)].map((_,i)=>new Date(now.getFullYear(),now.getMonth()-5+i,1));
+      const dati=mesi.map(m=>studenti.filter(u=>{const d=new Date(u.createdAt||'');return d.getFullYear()===m.getFullYear()&&d.getMonth()===m.getMonth();}).length);
+      if(chart) chart.destroy();
+      chart=new Chart(home.querySelector('canvas'),{type:'line',data:{labels:mesi.map(m=>m.toLocaleDateString('it-IT',{month:'short'})),datasets:[{data:dati,borderColor:'#1F5C22',backgroundColor:'rgba(62,142,58,.18)',fill:true,pointRadius:5,pointBackgroundColor:'#1F5C22',tension:.2}]},
+        options:{animation:false,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+    }
+    if(certN==null&&!certBusy&&typeof db!=='undefined'&&db){certBusy=true;db.collection('certificates').get().then(s=>{certN=s.size;drawAdmin();}).catch(()=>{certN='–';drawAdmin();});}
+  }
+
+  /* ── Studente: dashboard, attestati, profilo ── */
+  const list=$('#student-courses-list');
+  const content=$('#main-content');
+  const mkView=id=>{const v=el('div','view');v.id='view-'+id;content.appendChild(v);return v;};
+  const vDash=mkView('s-dash'), vAtt=mkView('s-att'), vProf=mkView('s-prof');
+  const esc=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const navS=$('#nav-student');
+  const item=(v,icon,label)=>{const d=el('div','nav-item',`<i class="ti ${icon}"></i> ${label}`);d.dataset.v=v;d.onclick=()=>sv(v,d);return d;};
+  const iCorsi=navS.querySelector('.nav-item'); iCorsi.dataset.v='s-home'; iCorsi.classList.remove('active');
+  iCorsi.querySelector('i').className='ti ti-school';
+  const iChat=$('#nav-s-chat'); iChat.dataset.v='s-chat';
+  const resto=[...navS.querySelectorAll('.nav-item')];
+  resto[2].dataset.v='libretto'; resto[3].dataset.v='settings';
+  const iDash=item('s-dash','ti-home','Dashboard'); iDash.classList.add('active');
+  iCorsi.before(iDash);
+  iCorsi.after(item('s-att','ti-file-certificate','I miei attestati'));
+  iChat.after(item('s-prof','ti-user','Il mio profilo'));
+  const esci=el('div','nav-item','<i class="ti ti-logout"></i> Esci'); esci.onclick=()=>goLogin(); navS.appendChild(esci);
+  const nav=v=>sv(v,navS.querySelector(`[data-v="${v}"]`));
+  window.bnGo=(view)=>nav(view);
+  const bnHome=$('#bottom-nav [data-view="s-home"]');
+  const bnDash=bnHome.cloneNode(true); bnDash.dataset.view='s-dash'; bnDash.querySelector('span').textContent='Dashboard';
+  bnDash.setAttribute('onclick',"bnGo('s-dash')"); bnHome.querySelector('i').className='ti ti-school'; bnHome.before(bnDash);
+  $('#bottom-nav').style.gridTemplateColumns='repeat(5,1fr)';
+
+  const mieiCorsi=()=>{const pr=presets[currentUser.tableId]||{courses:[]};
+    const ids=pr.courses?.length?pr.courses:(USERS.find(u=>u.tableId===currentUser.tableId)?.courses||[]);
+    return ids.map(id=>CORSI.find(c=>c.id===id)).filter(Boolean);};
+  function sezioni(c){
+    const tid=currentUser.tableId, prog=studentProgress[tid]||{};
+    const specs=CORSI_SPEC_OBBLIGATORIA.includes(c.id)
+      ? [...new Set(presets[tid]?.specs?.[c.id]||USERS.find(u=>u.tableId===tid)?.specs?.[c.id]||[])] : null;
+    return (specs?specs.map(sp=>[c.id+'__'+sp,c.name+' — '+sp]):[[c.id,c.name]]).map(([key,label])=>{
+      const tot=getLessons(key).length, done=Math.min(tot,prog[key]?.size||0);
+      return {key,label,tot,done,pct:tot?Math.round(done/tot*100):0};});
+  }
+  const giorni=c=>{const d=expiryDates[currentUser.tableId]?.[c.id]; if(!d) return null;
+    const oggi=new Date();oggi.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);return Math.round((x-oggi)/864e5);};
+  const dataIt=c=>{const d=expiryDates[currentUser.tableId]?.[c.id];return d?new Date(d).toLocaleDateString('it-IT'):'da definire';};
+  /* stessa regola della piattaforma: attestato dall'80%, escluso il corso c10 */
+  const attestabili=()=>mieiCorsi().filter(c=>c.id!=='c10'&&!isCourseExpired(currentUser.tableId,c.id))
+    .flatMap(c=>sezioni(c).filter(x=>x.tot&&x.pct>=80));
+  let certKeys=new Set(), certFor=null;
+  function caricaCert(){
+    const tid=currentUser.tableId; if(certFor===tid||typeof db==='undefined'||!db) return;
+    certFor=tid; certKeys=new Set();
+    mieiCorsi().flatMap(sezioni).forEach(x=>db.collection('certIndex').doc(tid+'__'+x.key).get()
+      .then(d=>{if(d.exists&&currentUser?.tableId===tid){certKeys.add(x.key);drawStudent();}}).catch(()=>{}));
+  }
+  const scarica=x=>downloadCertificate(`${currentUser.nome} ${currentUser.cognome}`,x.label,null,null,x.key);
+  function apriCorso(id){nav('s-home');setTimeout(()=>list.querySelector(`.s-course-card[data-cid="${id}"]`)?.scrollIntoView({behavior:'smooth'}),400);}
+
+  function drawStudent(){
+    if(!currentUser||currentUser.role==='admin') return;
+    caricaCert();
+    const corsi=mieiCorsi();
+    const info=corsi.map(c=>{const sz=sezioni(c), tot=sz.reduce((a,x)=>a+x.tot,0), done=sz.reduce((a,x)=>a+x.done,0);
+      const pct=tot?Math.round(done/tot*100):0, scaduto=isCourseExpired(currentUser.tableId,c.id);
+      const pronti=(c.id==='c10'||scaduto)?[]:sz.filter(x=>x.tot&&x.pct>=80);
+      const completo=tot>0&&sz.filter(x=>x.tot).every(x=>x.pct>=80);
+      const stato=scaduto?['Scaduto','#B3261E']:completo?['Completato','#0F9D58']:done?['In corso','#1E8E3E']:['Disponibile','#3A9C8A'];
+      return {c,pct,pronti,stato,scaduto,completo};});
+    const prossime=corsi.map(giorni).filter(g=>g!=null&&g>=0);
+    const stat=(go,icon,label,val)=>`<button class="sfv-stat" data-go="${go}"><i class="ti ${icon}"></i><span>${label}<b>${val}</b></span></button>`;
+    vDash.innerHTML=`<div class="sfv-stats">
+        ${stat('s-home','ti-school','I miei corsi',corsi.length)}
+        ${stat('s-home','ti-player-play','Corsi in corso',info.filter(x=>x.stato[0]==='In corso').length)}
+        ${stat('s-att','ti-award','Attestati ottenuti',certKeys.size)}
+        ${stat('s-home','ti-calendar','Prossima scadenza',prossime.length?Math.min(...prossime)+' giorni':'—')}
+      </div>
+      <div class="sfv-h"><span><i class="ti ti-book"></i> I miei corsi</span><button class="sfv-pill" data-go="s-home">Tutti i corsi →</button></div>
+      <div class="sfv-cards">${info.map((x,i)=>`<div class="sfv-card"><div class="ph" style="background-image:${foto(x.c.id)}"></div><div class="tx">
+          <h5>${esc(x.c.name)}</h5>
+          <div class="sfv-state"><em style="background:${x.stato[1]}">${x.stato[0]}</em><span>${x.pct}% completato</span></div>
+          <div class="sfv-prog"><u><s style="width:${x.pct}%"></s></u></div>
+          <div class="sfv-foot"><span><i class="ti ti-clock"></i> Scadenza: ${dataIt(x.c)}</span>
+          ${x.completo&&x.pronti.length?`<button class="sfv-go" data-att="${i}">Scarica attestato <i class="ti ti-download"></i></button>`
+            :`<button class="sfv-go" data-cid="${x.c.id}">${x.stato[0]==='In corso'?'Entra':'Visualizza'} →</button>`}</div>
+        </div></div>`).join('')||'<p>Nessun corso assegnato.</p>'}</div>
+      <div class="sfv-claim studente"><i class="ti ti-trophy"></i><div><b>Il tuo percorso formativo continua…</b><span>Con impegno e passione raggiungerai nuovi traguardi.</span></div></div>`;
+    vDash.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>nav(b.dataset.go));
+    vDash.querySelectorAll('[data-cid]').forEach(b=>b.onclick=()=>apriCorso(b.dataset.cid));
+    vDash.querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{const p=info[b.dataset.att].pronti;p.length===1?scarica(p[0]):nav('s-att');});
+
+    const att=attestabili();
+    vAtt.innerHTML=`<div class="sfv-list">${att.map((x,i)=>`<div><b>${esc(x.label)}</b><button class="sfv-go" data-i="${i}">Scarica attestato <i class="ti ti-download"></i></button></div>`).join('')
+      ||'<div>Non hai ancora attestati: si scaricano quando superi l\'80% di un corso.</div>'}</div>`;
+    vAtt.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>scarica(att[b.dataset.i]));
+
+    const u=USERS.find(x=>x.tableId===currentUser.tableId)||currentUser;
+    vProf.innerHTML=`<div class="sfv-list">${[['Nome',u.nome],['Cognome',u.cognome],['Email',u.email],['Telefono',u.telefono||u.cellulare],['Comune',u.comune]]
+      .filter(r=>r[1]).map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`;
+  }
+  new MutationObserver(drawStudent).observe(list,{childList:true});
+  const _role=window.applyRole;
+  window.applyRole=function(role){_role(role);
+    const nome=currentUser?`${currentUser.nome||''} ${currentUser.cognome||''}`.trim():'';
+    user.innerHTML=`<i>${esc(nome.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</i>${esc(nome)}`;
+    if(role==='student-active'){nav('s-dash');drawStudent();}
+  };
+  const _sv=window.sv;
+  window.sv=function(id,e){_sv(id,e);
+    const t={'s-dash':'Dashboard','s-att':'I miei attestati','s-prof':'Il mio profilo'}[id];
+    if(t){title.textContent=t;drawStudent();}
+  };
+
+  /* ── Aggancio alle funzioni esistenti ── */
+  const _show=window.showOnly;
+  window.showOnly=function(id){_show(id);document.body.dataset.view=id;if(id==='dashboard')drawAdmin();};
+  let t=null; const later=()=>{clearTimeout(t);t=setTimeout(drawAdmin,150);};
+  ['dash-pending-count','dash-expiry-count','admin-chat-unread-badge'].forEach(i=>new MutationObserver(later).observe($('#'+i),{childList:true,characterData:true,subtree:true}));
+  const _ref=window.refreshDashboardAdmin;
+  window.refreshDashboardAdmin=function(){_ref();later();};
+  const badge=()=>{const a=document.body.classList.contains('role-admin');const src=$(a?'#pending-badge':'#chat-unread-badge');
+    bell.querySelector('b')?.remove(); if(src&&src.style.display!=='none'&&src.textContent.trim()!=='0') bell.appendChild(el('b',null,src.textContent.trim()));};
+  ['pending-badge','chat-unread-badge'].forEach(i=>new MutationObserver(badge).observe($('#'+i),{attributes:true,childList:true,subtree:true}));
+  new MutationObserver(badge).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </html>
