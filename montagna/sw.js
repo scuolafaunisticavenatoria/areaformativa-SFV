@@ -2,7 +2,7 @@
    - Tiene in memoria l'app, le librerie e le foto: si apre anche senza campo.
    - Manda le notifiche delle scadenze (telefoni Android con l'app installata).
    Quando pubblichi una nuova versione dell'app, aumenta il numero qui sotto. */
-const CACHE = 'sfv-montagna-v4';
+const CACHE = 'sfv-montagna-v5';
 const LIBRERIE = 'sfv-librerie-v1';
 const FOTO = 'sfv-foto-v1';
 const SHELL = [
@@ -15,7 +15,10 @@ const SHELL = [
   '/montagna/simbolo.svg',
   '/montagna/favicon-32.png',
   '/montagna/logo-scuola.jpg',
-  '/montagna/logo-calresana.png'
+  '/montagna/logo-calresana.png',
+  '/montagna/logo-cervo-verde.png',
+  '/montagna/logo-cervo-bianco.png',
+  '/montagna/camoscio-home.jpg'
 ];
 
 self.addEventListener('install', e => {

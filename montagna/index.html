@@ -24,7 +24,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 <link rel="stylesheet" href="icone.css">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -429,6 +429,62 @@ table.mini td{padding:8px 4px;border-bottom:1px solid var(--border-light);vertic
 .legal h4{font-size:14px;color:var(--text);margin:14px 0 4px}
 .legal p,.legal li{margin-bottom:6px}
 .legal ul{padding-left:18px}
+
+/* ══ Nuova grafica Home (dicembre 2026): crema, verde e oro ══ */
+:root{--crema:#F6F1E1;--crema2:#EFE8D2;--oro:#D9A93B;--oro2:#F0C760;--verde-fondo:#0D3C1C}
+.topbar{background:var(--crema);color:var(--green-800);padding:calc(8px + var(--safe-t)) 0 16px;position:sticky;overflow:visible;box-shadow:0 2px 0 var(--oro)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:var(--oro);clip-path:ellipse(75% 100% at 50% 100%);opacity:.0}
+.topbar .wrap{max-width:1040px;gap:12px}
+.topbar img.tb-logo{width:52px;height:52px;border-radius:50%;display:block;box-shadow:0 2px 8px rgba(13,60,28,.3)}
+.tb-nome{display:flex;align-items:center;gap:12px;color:var(--verde-fondo)}
+.tb-nome b{font-family:var(--font-body);font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.tb-sep{width:1px;align-self:stretch;background:rgba(13,60,28,.35);min-height:34px}
+.tb-scuola{font-size:15px;font-weight:700;line-height:1.1;color:var(--verde-fondo)}
+.tb-motto{font-family:'Dancing Script','Brush Script MT',cursive;font-style:italic;font-weight:600;font-size:22px;color:var(--verde-fondo);padding-bottom:6px;border-bottom:2px solid var(--oro);white-space:nowrap}
+.topbar .ibtn{background:var(--verde-fondo);color:#fff;width:42px;height:42px}
+.topbar .ibtn.hidden+img{margin-left:0}
+@media (max-width:760px){.tb-motto{display:none}.tb-nome b{font-size:26px}.tb-scuola{font-size:12.5px}.topbar img.tb-logo{width:42px;height:42px}}
+@media (max-width:380px){.tb-scuola{display:none}.tb-sep{display:none}}
+
+html,body{overflow-x:hidden}
+#v-home{width:100vw;margin-left:calc(50% - 50vw);margin-right:0;position:relative}
+.home-hero{padding-left:max(22px,calc(50vw - 520px + 16px))!important}
+.home-hero{position:relative;min-height:400px;display:flex;align-items:flex-start;color:#fff;overflow:hidden;background:var(--verde-fondo);padding:34px 22px 120px;isolation:isolate}
+.home-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url('camoscio-home.jpg') 72% 62%/cover no-repeat;transform:scaleX(-1)}
+.home-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,32,14,.85) 0%,rgba(8,32,14,.5) 42%,rgba(8,32,14,0) 72%),linear-gradient(180deg,rgba(8,32,14,.25),rgba(8,32,14,0) 40%)}
+.hh-txt{max-width:520px}
+.hh-hello{font-size:13px;font-weight:600;color:var(--oro2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.home-hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,10vw,64px);line-height:1;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+.hh-tag{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(19px,4.6vw,28px);line-height:1.2;color:var(--oro2);margin-top:12px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#v-home .tiles{position:relative;z-index:2;margin:-92px auto 0;padding:0 16px;max-width:1040px;gap:12px}
+.tile{background:var(--crema);color:var(--verde-fondo);min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:16px 18px;border-radius:20px;box-shadow:0 8px 22px rgba(8,32,14,.22);border:1px solid rgba(217,169,59,.35)}
+.tile::after{display:none}
+.tile.grande{min-height:0}
+.tile .ti-ic{flex:none;width:58px;height:58px;border-radius:50%;background:var(--verde-fondo);color:#fff;backdrop-filter:none;margin:0}
+.tile .ti-ic i{font-size:28px}
+.tile .ti-tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.tile b{font-size:18px;font-weight:700;text-shadow:none;color:#10240f}
+.tile small{font-size:13.5px;color:#3d4a37;text-shadow:none;margin-top:2px}
+.tile .ti-go{font-size:26px;color:var(--verde-fondo);flex:none}
+.tile .bdg{margin:0 0 4px;box-shadow:none}
+.tile .bdg.ok{background:var(--green-100);color:var(--green-700);backdrop-filter:none}
+.tile .bdg.amber{background:var(--gold-100);color:var(--gold-700)}
+.tile:hover{transform:translateY(-1px)}
+@media (min-width:700px){.home-hero{min-height:540px}#v-home .tiles{grid-template-columns:repeat(6,1fr);margin-top:-170px}.tile.grande{grid-column:span 3}.tile:not(.grande){grid-column:span 2}}
+@media (max-width:699px){.tile.ultimo{grid-column:1/-1}.home-hero{min-height:470px}.home-hero::before{background-position:0% 70%;background-size:auto 112%}#v-home .tiles{margin-top:-70px}.tile:not(.grande):not(.ultimo) .ti-go{display:none}.tile:not(.grande):not(.ultimo){gap:10px;padding:13px 12px}}
+@media (max-width:520px){.tile{padding:13px 14px;gap:12px}.tile .ti-ic{width:50px;height:50px}.tile b{font-size:16.5px}.tile small{font-size:12.5px}}
+#v-home>*:not(.home-hero):not(.tiles):not(.home-foot){margin-left:auto;margin-right:auto;max-width:640px;padding:0 16px}
+#v-home #install-box:empty{display:none}
+
+/* Fascia in fondo, su tutte le schermate: loghi ufficiali Scuola e Cal Resana */
+main.wrap>.partners{position:relative;width:100vw;margin:48px 0 0 calc(50% - 50vw);max-width:none;border-radius:0;border:0;border-top:5px solid var(--oro);background:var(--verde-fondo);padding:34px 20px calc(30px + var(--safe-b));gap:22px}
+main.wrap>.partners::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px;background:var(--verde-fondo);border-top:4px solid var(--oro);border-radius:50% 50% 0 0/100% 100% 0 0}
+main.wrap>.partners a{background:var(--crema);border-radius:14px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center}
+main.wrap>.partners .pl-scuola{width:230px;border-radius:6px}
+main.wrap>.partners .pl-cal{width:104px}
+@media (max-width:520px){main.wrap>.partners{flex-wrap:nowrap;gap:12px;padding:30px 12px calc(26px + var(--safe-b))}main.wrap>.partners a{padding:8px 10px}main.wrap>.partners .pl-scuola{width:172px}main.wrap>.partners .pl-cal{width:78px}}
+.hh-credito{position:absolute;top:14px;right:16px;z-index:1;font-size:11.5px;font-weight:600;color:#fff;background:rgba(8,32,14,.55);backdrop-filter:blur(4px);padding:4px 11px;border-radius:999px}
+@media (min-width:1100px){.hh-credito{right:max(16px,calc(50vw - 520px + 16px))}}
 </style>
 </head>
 <body>
@@ -479,9 +535,11 @@ table.mini td{padding:8px 4px;border-bottom:1px solid var(--border-light);vertic
   <header class="topbar">
     <div class="wrap">
       <button class="ibtn hidden" id="btn-home" onclick="go('home')" aria-label="Torna alla Home"><i class="ti ti-arrow-left"></i></button>
-      <img src="simbolo.svg" alt="" onclick="go('home')" style="cursor:pointer" onerror="this.style.display='none'">
-      <div><div class="t1" id="app-nome2">SFV</div><div class="t2" id="top-sub">Scuola Faunistica Venatoria</div></div>
+      <img class="tb-logo" src="icon-192.png" alt="SFV Montagna" onclick="go('home')" style="cursor:pointer" width="52" height="52">
+      <div class="tb-nome"><b>SFV</b><span class="tb-sep"></span><span class="tb-scuola">Scuola Faunistica<br>Venatoria</span></div>
+      <span class="hidden" id="app-nome2"></span><span class="hidden" id="top-sub"></span>
       <div class="sp"></div>
+      <div class="tb-motto">Nessuno viene lasciato indietro</div>
       <button class="ibtn" onclick="go('profilo')" aria-label="Profilo"><i class="ti ti-user"></i></button>
     </div>
   </header>
@@ -490,7 +548,15 @@ table.mini td{padding:8px 4px;border-bottom:1px solid var(--border-light);vertic
     <!-- HOME -->
     <div class="view" id="v-home">
       <div id="install-box"></div>
-      <div class="saluto"><h2 id="hello">Buongiorno</h2><p id="hello-p"></p></div>
+      <section class="home-hero">
+        <div class="hh-txt">
+          <p class="hh-hello" id="hello">Buongiorno</p>
+          <h1>SFV Montagna</h1>
+          <p class="hh-tag">Formazione, conoscenza<br>e passione per la natura</p>
+          <p id="hello-p" class="hidden"></p>
+        </div>
+        <span class="hh-credito">Foto: Matteo Buzzo Contin</span>
+      </section>
       <div id="admin-entry"></div>
       <div class="tiles" id="home-tiles"></div>
       <div id="home-scad" class="hidden"></div>
@@ -823,7 +889,7 @@ function renderHomeTiles(anima){
     T=[
       {v:'cal',  t:alpi?alpi.nome:'Il mio comprensorio', s:alpi?(ap.length?`${ap.length} specie aperte oggi`:'Nessuna specie aperta oggi'):'Calendario interno e regole', f:'pernice-bianca', i:'ti-mountain', g:1,
        b:alpi&&ap.length?`<span class="bdg ok">Aperta: ${ap.map(r=>r.specie).slice(0,2).join(', ')}</span>`:''},
-      {v:'scad', t:'Le mie scadenze', s:sScad, f:'capriolo', i:'ti-bell', b:badgeScad},
+      {v:'scad', t:'Le mie scadenze', s:sScad, f:'capriolo', i:'ti-bell', b:badgeScad, g:1},
       {v:'bio',  t:'Biometria', s:nb?`${nb} sched${nb===1?'a':'e'} disponibil${nb===1?'e':'i'}`:'Ungulati e tetraonidi', f:'stambecco', i:'ti-ruler-measure'},
       {v:'tiro', t:'Distanza di tiro', s:'Caduta, clic e vento', f:'cervo', i:'ti-target-arrow'},
       {v:'profilo', t:'Profilo', s:'Account e copia dei dati', f:'camoscio', i:'ti-user'},
@@ -840,7 +906,7 @@ function renderHomeTiles(anima){
   // con un numero dispari di riquadri piccoli, l'ultimo occupa tutta la riga
   const piccoli=T.filter(x=>!x.g).length; if(piccoli%2) T[T.length-1].g=2;
   el.innerHTML=T.map((x,k)=>{const fa=faunaDi(x.f);
-    return `<button class="tile ${x.g?'grande':''}" style="animation-delay:${k*70}ms" onclick="${x.v==='bio'?'bioSpecie=null;':''}go('${x.v}')"><img class="ph" src="${fotoUrl(fa,x.g?900:600)}" alt="" onerror="this.remove()"><span class="ph-nome">${esc(fa.nome)}</span><span class="ti-ic"><i class="ti ${x.i}"></i></span>${x.b||''}<b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`;}).join('');
+    return `<button class="tile ${x.g===2?'ultimo':x.g?'grande':''}" style="animation-delay:${k*70}ms" onclick="${x.v==='bio'?'bioSpecie=null;':''}go('${x.v}')"><span class="ti-ic"><i class="ti ${x.i}"></i></span><span class="ti-tx">${x.b||''}<b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><i class="ti ti-chevron-right ti-go"></i></button>`;}).join('');
   el.classList.toggle('anima',!!anima);
   if(anima){ clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('anima'),900); }
 }
