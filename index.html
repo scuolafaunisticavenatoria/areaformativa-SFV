@@ -3090,8 +3090,22 @@ Promise.resolve().then(()=>{
 });
 
 // Utenti nuovi (inseriti dal database o dal modulo) in attesa di essere assegnati
+function _isNewDbUser(u){
+  // Inserito dal Database: studente attivo, senza corsi assegnati, non ancora visto dall'admin, entrato da meno di 30 giorni
+  if(!u||u.role!=='student-active'||!u.tableId||u.adminSeen) return false;
+  const pr=(typeof presets!=='undefined'&&presets[u.tableId])||{};
+  if(pr.courses&&pr.courses.length) return false;
+  const t=new Date(u.createdAt||0).getTime();
+  return !!t && (Date.now()-t) < 30*864e5;
+}
 function _pendingUsers(){
-  return USERS.filter(u=>u && u.role==='student-pending' && u.tableId);
+  return USERS.filter(u=>u && u.tableId && (u.role==='student-pending' || _isNewDbUser(u)));
+}
+function markUserSeen(id){
+  const u=USERS.find(x=>x.tableId===id);
+  if(u){ u.adminSeen=true; try{saveToStorage({user:u});}catch(_){} }
+  renderPendingTable();
+  if(typeof refreshDashboardPending==='function'){ try{refreshDashboardPending();}catch(_){} }
 }
 function _escH(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderPendingTable(){
@@ -3107,7 +3121,9 @@ function renderPendingTable(){
       try{
         const pr=(typeof presets!=='undefined'&&presets[u.tableId])||{courses:[],specs:{}};
         const corsiSel=CORSI.filter(c=>pr.courses&&pr.courses.includes(c.id));
-        const corsiTagsHtml=corsiSel.map(c=>{
+        const isDb=u.role==='student-active';
+        const dbCorso=isDb&&u.corso?`<span class="req-tag">${_escH(u.corso)}</span>`+((Array.isArray(u.specializzazione)&&u.specializzazione.length)?'<br>'+u.specializzazione.map(x=>`<span class="req-tag-spec">↳ ${_escH(x)}</span>`).join(''):''):'';
+        const corsiTagsHtml=dbCorso||corsiSel.map(c=>{
           const sp=(pr.specs&&pr.specs[c.id])||[];
           return `<span class="req-tag"><i class="ti ${c.icon}" style="font-size:10px"></i>${c.name}</span>${sp.length?'<br>'+sp.map(x=>`<span class="req-tag-spec">↳ ${_escH(x)}</span>`).join(''):''}`;
         }).join(' ');
@@ -3124,9 +3140,12 @@ function renderPendingTable(){
           <td>${corsiTagsHtml||'<span class="txt-muted">—</span>'}</td>
           <td style="font-size:12px">${data}</td>
           <td><div class="pending-actions">
-            <button class="btn-assign" onclick="openModalFromReg('${u.tableId}','${q}')"><i class="ti ti-lock-open"></i> Assegna</button>
+            ${isDb
+              ? `<button class="btn-assign" onclick="openStudentDetail('${u.tableId}','${q}')"><i class="ti ti-lock-open"></i> Assegna corsi</button>
+            <button class="btn-edit-pending" onclick="markUserSeen('${u.tableId}')" title="Segna come visto"><i class="ti ti-check"></i> Visto</button>`
+              : `<button class="btn-assign" onclick="openModalFromReg('${u.tableId}','${q}')"><i class="ti ti-lock-open"></i> Assegna</button>
             <button class="btn-edit-pending" onclick="openStudentDetail('${u.tableId}','${q}')"><i class="ti ti-id-badge"></i> Dati</button>
-            <button class="btn-reject" onclick="confirmDismiss('${u.tableId}')" title="Rifiuta richiesta"><i class="ti ti-trash"></i></button>
+            <button class="btn-reject" onclick="confirmDismiss('${u.tableId}')" title="Rifiuta richiesta"><i class="ti ti-trash"></i></button>`}
           </div></td>`;
         ptbody.appendChild(tr);
       }catch(e){ console.warn('[SFV] riga nuovo utente non valida',u&&u.tableId,e); }
@@ -8840,7 +8859,7 @@ function refreshDashboardMessages(){
 }
 
 function refreshDashboardNavBadge(){
-  const n = USERS.filter(u=>u.role==='student-pending').length;
+  const n = _pendingUsers().length;
   const badge = document.getElementById('dash-badge-pending');
   const count = document.getElementById('dash-pending-count');
   if(badge){ badge.textContent=n; badge.style.display=n>0?'':'none'; }
@@ -8850,7 +8869,7 @@ function refreshDashboardNavBadge(){
 function refreshDashboardPending(){
   const list = document.getElementById('dash-pending-list');
   if(!list) return;
-  const pending = USERS.filter(u=>u.role==='student-pending')
+  const pending = _pendingUsers()
     .sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
   if(!pending.length){
     list.innerHTML='<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:13px;background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg)"><i class="ti ti-circle-check" style="color:var(--green-500);font-size:18px;display:block;margin-bottom:6px"></i>Nessuno studente in attesa</div>';
