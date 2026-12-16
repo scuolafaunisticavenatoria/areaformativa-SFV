@@ -1415,6 +1415,25 @@ h1,h2,h3,.font-display{font-family:var(--font-display)}
         </div>
       </div>
 
+      <!-- Iscritti di un corso -->
+      <div class="view" id="view-course-students">
+        <div class="content-head">
+          <div class="content-kicker">Corso</div>
+          <div class="content-title" id="cs-title">Iscritti</div>
+          <div class="content-desc" id="cs-desc"></div>
+        </div>
+        <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="sv('courses',document.querySelectorAll('#nav-admin .nav-item')[3])"><i class="ti ti-arrow-left"></i> Tutti i corsi</button>
+          <button class="btn btn-sm" id="cs-contents-btn"><i class="ti ti-files"></i> Video e file del corso</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Studente</th><th>Email</th><th>Specializzazione</th><th>Scadenza</th></tr></thead>
+            <tbody id="cs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Impostazioni -->
       <div class="view" id="view-settings">
 
@@ -5010,7 +5029,7 @@ function buildCoursesTable(){
       <td style="font-weight:600;font-size:13px;vertical-align:top;padding-top:14px">${c.name}</td>
       <td style="vertical-align:top;padding-top:14px">${specHtml}</td>
       <td id="${editorId}-cell" style="min-width:340px"></td>
-      <td style="vertical-align:top;padding-top:14px;font-weight:600">${_getStudentiCorso(c.id)}</td>`;
+      <td style="vertical-align:top;padding-top:14px;font-weight:600;cursor:pointer;color:var(--green-700)" title="Vedi gli iscritti" onclick="openCourseStudents('${c.id}')">${_getStudentiCorso(c.id)} <i class="ti ti-chevron-right" style="font-size:12px"></i></td>`;
     tbody.appendChild(tr);
     const cell=document.getElementById(editorId+'-cell');
     const mainDiv=document.createElement('div');
@@ -8896,6 +8915,87 @@ function refreshDashboardPending(){
   list.innerHTML=`<div class="dash-student-rows-wrap">${rows}</div>`;
 }
 
+/* ── Iscritti di un corso ── */
+function _courseIdsOf(u){
+  const pr=presets[u.tableId];
+  return (pr&&pr.courses&&pr.courses.length)?pr.courses:(u.courses||[]);
+}
+function openCourseStudents(cid){
+  const c=CORSI.find(x=>x.id===cid); if(!c) return;
+  const studs=USERS.filter(u=>u.role!=='admin'&&u.tableId&&_courseIdsOf(u).includes(cid))
+    .sort((a,b)=>((a.cognome||'')+(a.nome||'')).localeCompare((b.cognome||'')+(b.nome||''),'it'));
+  const navCourses=document.querySelectorAll('#nav-admin .nav-item')[3];
+  sv('course-students',navCourses);
+  document.getElementById('topbar-title').textContent=c.name;
+  document.getElementById('cs-title').textContent=c.name;
+  document.getElementById('cs-desc').textContent=studs.length+(studs.length===1?' iscritto':' iscritti')+' a questo corso. Clicca su uno studente per aprire la sua scheda.';
+  const cb=document.getElementById('cs-contents-btn');
+  if(cb) cb.onclick=()=>{ sv('courses',navCourses); setTimeout(()=>{ const r=document.getElementById('pe-'+cid+'-cell'); if(r) r.scrollIntoView({behavior:'smooth',block:'center'}); },80); };
+  const tb=document.getElementById('cs-tbody'); tb.innerHTML='';
+  if(!studs.length){ tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:22px;color:var(--text-muted);font-size:13px">Nessuno studente iscritto a questo corso</td></tr>'; return; }
+  const today=new Date(); today.setHours(0,0,0,0);
+  studs.forEach(u=>{
+    const name=((u.nome||'')+' '+(u.cognome||'')).trim()||u.email||'Studente';
+    const specs=((presets[u.tableId]&&presets[u.tableId].specs&&presets[u.tableId].specs[cid])||(u.specs&&u.specs[cid])||[]);
+    const ex=expiryDates[u.tableId]||{};
+    const dates=Object.keys(ex).filter(k=>k===cid||k.startsWith(cid+'__')).map(k=>new Date(ex[k])).filter(d=>!isNaN(d));
+    let scad='<span class="txt-muted">—</span>';
+    if(dates.length){
+      const d=new Date(Math.max(...dates)); d.setHours(0,0,0,0);
+      const diff=Math.round((d-today)/864e5);
+      const col=diff<0?'var(--red-700)':diff<=30?'var(--amber-700)':'var(--text-secondary)';
+      scad=`<span style="color:${col};font-weight:600">${d.toLocaleDateString('it-IT')}${diff<0?' · scaduto':''}</span>`;
+    }
+    const q=name.replace(/\\/g,'').replace(/'/g,"\\'");
+    const tr=document.createElement('tr'); tr.style.cursor='pointer';
+    tr.onclick=()=>openStudentDetail(u.tableId,name);
+    tr.innerHTML=`<td><div style="display:flex;align-items:center;gap:10px"><div class="av">${_escH(((u.nome||'')[0]||'')+((u.cognome||'')[0]||''))||'?'}</div><div style="font-weight:500">${_escH(name)}</div></div></td>
+      <td class="txt-secondary" style="font-size:12px">${_escH(u.email||'—')}</td>
+      <td>${specs.length?specs.map(x=>`<span class="spec-badge">${_escH(x)}</span>`).join(''):'<span class="txt-muted">—</span>'}</td>
+      <td style="font-size:12px">${scad}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+/* ── Eliminazione studenti con corsi scaduti ── */
+function expSelUpdate(){
+  const n=document.querySelectorAll('.exp-chk:checked').length;
+  const b=document.getElementById('exp-del-btn');
+  if(b){ b.disabled=!n; b.innerHTML='<i class="ti ti-trash"></i> Elimina selezionati'+(n?' ('+n+')':''); }
+}
+function expSelAll(on){
+  document.querySelectorAll('.exp-chk').forEach(c=>c.checked=on);
+  expSelUpdate();
+}
+async function deleteSelectedExpired(){
+  if(!currentUser||currentUser.role!=='admin'){showToast('Accesso non autorizzato','error');return;}
+  const ids=[...document.querySelectorAll('.exp-chk:checked')].map(c=>c.value);
+  if(!ids.length) return;
+  const studs=ids.map(id=>USERS.find(u=>u.tableId===id)).filter(Boolean);
+  const nomi=studs.map(u=>'• '+((u.nome||'')+' '+(u.cognome||'')).trim()+(u.email?' ('+u.email+')':'')).join('\n');
+  if(!confirm('Eliminare definitivamente dalla piattaforma questi '+studs.length+' studenti?\n\n'+nomi+'\n\nVerranno cancellati profilo, corsi, progressi e accessi. Operazione IRREVERSIBILE (gli attestati già rilasciati restano verificabili).')) return;
+  let ok=0, ko=0;
+  showToast('Eliminazione in corso…');
+  for(const u of studs){
+    const tableId=u.tableId, email=u.email||'';
+    try{
+      await _fsDel('users',tableId);
+      await _fsDel('accessi',tableId);
+      for(const col of ['device_auth','progress','sessions','loginOtp']){ try{ await db.collection(col).doc(tableId).delete(); }catch(_){} }
+      if(email){ try{ await db.collection('invites').doc(_emailKey(email)).delete(); }catch(_){} }
+      try{ const snap=await db.collection('uidToTable').where('tableId','==',tableId).get(); for(const d of snap.docs){ await d.ref.delete(); } }catch(_){}
+      const idx=USERS.findIndex(x=>x.tableId===tableId); if(idx>=0) USERS.splice(idx,1);
+      delete presets[tableId]; delete expiryDates[tableId];
+      if(typeof studentProgress!=='undefined') delete studentProgress[tableId];
+      if(typeof accessLog!=='undefined') delete accessLog[tableId];
+      ok++;
+    }catch(e){ console.warn('[SFV] eliminazione fallita',tableId,e); ko++; }
+  }
+  refreshDashboardAdmin();
+  if(typeof filterUsersTable==='function'){ try{filterUsersTable();}catch(_){} }
+  showToast(ok+' student'+(ok===1?'e eliminato':'i eliminati')+(ko?' · '+ko+' non riusciti':''),ko?'warning':'success');
+}
+
 function refreshDashboardExpiry(){
   const list = document.getElementById('dash-expiry-list');
   if(!list) return;
@@ -8906,6 +9006,7 @@ function refreshDashboardExpiry(){
     if(!u||u.role==='admin') return;
     Object.entries(expiryDates[sid]).forEach(([cid,d])=>{
       const exp=new Date(d); exp.setHours(0,0,0,0);
+      if(isNaN(exp)) return;
       const diff=Math.round((exp-today)/86400000);
       if(diff<=30) items.push({u,cid,exp,diff});
     });
@@ -8916,31 +9017,70 @@ function refreshDashboardExpiry(){
   if(count){ count.textContent=items.length; count.style.display=items.length>0?'':'none'; }
 
   if(!items.length){
-    list.innerHTML='<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:13px;background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg)"><i class="ti ti-calendar-check" style="color:var(--green-500);font-size:18px;display:block;margin-bottom:6px"></i>Nessuna scadenza nei prossimi 30 giorni</div>';
+    list.innerHTML='<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:13px;background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg)"><i class="ti ti-calendar-check" style="color:var(--green-600)"></i> Nessun corso in scadenza</div>';
     return;
   }
-  const rows=items.map(({u,cid,exp,diff})=>{
-    const corso=CORSI.find(c=>c.id===cid.split('__')[0])?.name||cid;
-    const initials=((u.nome?.[0]||'')+(u.cognome?.[0]||'')).toUpperCase();
-    const isExp=diff<0; const isSoon=diff<=14&&diff>=0;
-    const color=isExp?'var(--red-700)':isSoon?'var(--amber-700)':'var(--text-secondary)';
-    const label=isExp?`Scaduto il ${exp.toLocaleDateString('it-IT',{day:'2-digit',month:'short'})}`
-      :diff===0?'Scade oggi':`Scade tra ${diff} giorn${diff===1?'o':'i'}`;
-    const avBg=isExp?'var(--red-100)':isSoon?'var(--amber-100)':'var(--surface2)';
-    const avFg=isExp?'var(--red-700)':isSoon?'var(--amber-700)':'var(--text-secondary)';
-    return `<div class="dash-student-row" onclick="openStudentDetail('${u.tableId}','${((u.nome||'')+' '+(u.cognome||'')).trim().replace(/'/g,"\\'")}');setTimeout(()=>sdSwitchTab('corsi',document.querySelectorAll('.sd-tab')[1]),100)">
-      <div class="av" style="background:${avBg};color:${avFg};flex-shrink:0">${initials}</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-weight:600;font-size:13px">${u.nome} ${u.cognome}</div>
-        <div style="font-size:11px;color:var(--text-muted)">${corso}</div>
+  const openQ=u=>((u.nome||'')+' '+(u.cognome||'')).trim().replace(/\\/g,'').replace(/'/g,"\\'");
+  const click=u=>`openStudentDetail('${u.tableId}','${openQ(u)}');setTimeout(()=>sdSwitchTab('corsi',document.querySelectorAll('.sd-tab')[1]),100)`;
+
+  // Scaduti: un rigo per studente, selezionabili
+  const scad=new Map();
+  items.filter(i=>i.diff<0).forEach(i=>{
+    const g=scad.get(i.u.tableId)||{u:i.u,corsi:[],last:i.exp};
+    g.corsi.push(CORSI.find(c=>c.id===i.cid.split('__')[0])?.name||i.cid);
+    if(i.exp>g.last) g.last=i.exp;
+    scad.set(i.u.tableId,g);
+  });
+  let html='';
+  if(scad.size){
+    const rows=[...scad.values()].map(g=>{
+      const u=g.u;
+      const validi=Object.values(expiryDates[u.tableId]||{}).filter(d=>{const x=new Date(d);x.setHours(0,0,0,0);return x>=today;}).length;
+      const initials=((u.nome?.[0]||'')+(u.cognome?.[0]||'')).toUpperCase()||'?';
+      const corsi=[...new Set(g.corsi)].join(', ');
+      return `<div class="dash-student-row" style="cursor:default">
+        <input type="checkbox" class="exp-chk" value="${u.tableId}" onchange="expSelUpdate()" style="width:17px;height:17px;flex-shrink:0;accent-color:var(--green-600);cursor:pointer">
+        <div class="av" style="background:var(--red-100);color:var(--red-700);flex-shrink:0;cursor:pointer" onclick="${click(u)}">${_escH(initials)}</div>
+        <div style="flex:1;min-width:0;cursor:pointer" onclick="${click(u)}">
+          <div style="font-weight:600;font-size:13px">${_escH((u.nome||'')+' '+(u.cognome||''))}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${_escH(corsi)}${validi?` · <b style="color:var(--amber-700)">ha ancora ${validi} corso/i valido/i</b>`:''}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;font-size:11px;font-weight:600;color:var(--red-700)">Scaduto il ${g.last.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}</div>
+      </div>`;
+    }).join('');
+    html+=`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px">
+        <div style="font-size:12px;font-weight:600;color:var(--red-700)"><i class="ti ti-calendar-off"></i> Corsi scaduti (${scad.size} student${scad.size===1?'e':'i'})</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="expSelAll(true)"><i class="ti ti-checks"></i> Seleziona tutti</button>
+          <button class="btn btn-sm" onclick="expSelAll(false)">Deseleziona</button>
+          <button class="btn btn-sm" id="exp-del-btn" disabled onclick="deleteSelectedExpired()" style="background:var(--red-700);color:#fff;border-color:var(--red-700)"><i class="ti ti-trash"></i> Elimina selezionati</button>
+        </div>
       </div>
-      <div style="text-align:right;flex-shrink:0">
-        <div style="font-size:11px;font-weight:600;color:${color}">${label}</div>
-      </div>
-      <i class="ti ti-chevron-right" style="color:var(--text-muted);font-size:14px;flex-shrink:0"></i>
-    </div>`;
-  }).join('');
-  list.innerHTML=`<div class="dash-student-rows-wrap">${rows}</div>`;
+      <div class="dash-student-rows-wrap" style="margin-bottom:14px">${rows}</div>`;
+  }
+  // In scadenza (non ancora scaduti)
+  const prox=items.filter(i=>i.diff>=0);
+  if(prox.length){
+    const rows=prox.map(({u,cid,exp,diff})=>{
+      const corso=CORSI.find(c=>c.id===cid.split('__')[0])?.name||cid;
+      const initials=((u.nome?.[0]||'')+(u.cognome?.[0]||'')).toUpperCase();
+      const isSoon=diff<=14;
+      const color=isSoon?'var(--amber-700)':'var(--text-secondary)';
+      const label=diff===0?'Scade oggi':`Scade tra ${diff} giorn${diff===1?'o':'i'}`;
+      const avBg=isSoon?'var(--amber-100)':'var(--surface2)';
+      return `<div class="dash-student-row" onclick="${click(u)}">
+        <div class="av" style="background:${avBg};color:${color};flex-shrink:0">${initials}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:13px">${_escH((u.nome||'')+' '+(u.cognome||''))}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${_escH(corso)}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:11px;font-weight:600;color:${color}">${label}</div></div>
+        <i class="ti ti-chevron-right" style="color:var(--text-muted);font-size:14px;flex-shrink:0"></i>
+      </div>`;
+    }).join('');
+    html+=`<div style="font-size:12px;font-weight:600;color:var(--amber-700);margin:0 0 8px"><i class="ti ti-calendar-time"></i> In scadenza nei prossimi 30 giorni</div><div class="dash-student-rows-wrap">${rows}</div>`;
+  }
+  list.innerHTML=html;
 }
 
 // Ricerca rapida nella dashboard
@@ -10797,8 +10937,9 @@ async function _checkPwdResetToken(){
         </div>
       </div>
       <div class="sfv-h"><span><i class="ti ti-book"></i> I corsi più seguiti</span><button class="sfv-pill" data-go="courses">Tutti i corsi →</button></div>
-      <div class="sfv-tiles">${top.map(x=>`<div class="sfv-tile"><div class="sfv-photo" style="background-image:${foto(x.c.id)}"></div><div><b>${x.c.name}</b><span style="font-size:13px;color:var(--text-secondary)">${x.n} iscritti</span><button class="sfv-go" data-go="courses">Apri →</button></div></div>`).join('')}</div>
+      <div class="sfv-tiles">${top.map(x=>`<div class="sfv-tile"><div class="sfv-photo" style="background-image:${foto(x.c.id)}"></div><div><b>${x.c.name}</b><span style="font-size:13px;color:var(--text-secondary)">${x.n} iscritti</span><button class="sfv-go" data-course="${x.c.id}">Apri →</button></div></div>`).join('')}</div>
       ${claim}`;
+    home.querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>openCourseStudents(b.dataset.course));
     home.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
       const g=b.dataset.go;
       if(g==='scad') return $('#dash-expiry-list').scrollIntoView({behavior:'smooth',block:'center'});
