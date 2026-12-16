@@ -6050,7 +6050,7 @@ async function buildStudentHome(){
   const userRec = USERS.find(u=>u.tableId===currentUser.tableId);
   // Leggi corsi da presets (struttura principale) con fallback su userRec.courses
   const pr = presets[currentUser.tableId]||{courses:[],specs:{}};
-  const courses = pr.courses.length ? pr.courses : (userRec?.courses||[]);
+  const courses = _validCourseIds(currentUser.tableId, pr.courses.length ? pr.courses : (userRec?.courses||[]));
 
   // Carica progresso da Firebase (solo se non ancora caricato)
   if(!studentProgress[currentUser.tableId]){
@@ -6073,7 +6073,7 @@ async function buildStudentHome(){
     if(hasSpecs){
       // Corso con specializzazioni
       const userSpecs = (pr.specs&&pr.specs[cid]) ? pr.specs[cid] : (userRec?.specs?.[cid]||[]);
-      const allSections = [...new Set(userSpecs)];
+      const allSections = [...new Set(userSpecs)].filter(sp=>!_keyExpired(currentUser.tableId,cid+'__'+sp));
 
       // Progresso totale del corso (tutte le sezioni)
       let totL=0, totD=0;
@@ -8915,6 +8915,22 @@ function refreshDashboardPending(){
   list.innerHTML=`<div class="dash-student-rows-wrap">${rows}</div>`;
 }
 
+/* ── Validità corsi: lo studente vede solo i corsi in corso di validità ── */
+function _keyExpired(sid,key){
+  const d=(expiryDates[sid]||{})[key]; if(!d) return false;
+  const x=new Date(d); if(isNaN(x)) return false;
+  x.setHours(0,0,0,0); const t=new Date(); t.setHours(0,0,0,0);
+  return x<t;
+}
+function _courseValidFor(sid,cid){
+  const ex=expiryDates[sid]||{};
+  if(ex[cid]) return !_keyExpired(sid,cid);
+  const keys=Object.keys(ex).filter(k=>k.startsWith(cid+'__'));
+  if(!keys.length) return true;
+  return keys.some(k=>!_keyExpired(sid,k));
+}
+function _validCourseIds(sid,ids){ return (ids||[]).filter(cid=>_courseValidFor(sid,cid)); }
+
 /* ── Iscritti di un corso ── */
 function _courseIdsOf(u){
   const pr=presets[u.tableId];
@@ -8971,7 +8987,8 @@ async function deleteSelectedExpired(){
   if(!currentUser||currentUser.role!=='admin'){showToast('Accesso non autorizzato','error');return;}
   const ids=[...document.querySelectorAll('.exp-chk:checked')].map(c=>c.value);
   if(!ids.length) return;
-  const studs=ids.map(id=>USERS.find(u=>u.tableId===id)).filter(Boolean);
+  const studs=ids.map(id=>USERS.find(u=>u.tableId===id)).filter(u=>u&&!_courseIdsOf(u).some(cid=>_courseValidFor(u.tableId,cid)));
+  if(!studs.length){ showToast('Nessuno eliminabile: hanno ancora corsi validi','warning'); return; }
   const nomi=studs.map(u=>'• '+((u.nome||'')+' '+(u.cognome||'')).trim()+(u.email?' ('+u.email+')':'')).join('\n');
   if(!confirm('Eliminare definitivamente dalla piattaforma questi '+studs.length+' studenti?\n\n'+nomi+'\n\nVerranno cancellati profilo, corsi, progressi e accessi. Operazione IRREVERSIBILE (gli attestati già rilasciati restano verificabili).')) return;
   let ok=0, ko=0;
@@ -9023,7 +9040,7 @@ function refreshDashboardExpiry(){
   const openQ=u=>((u.nome||'')+' '+(u.cognome||'')).trim().replace(/\\/g,'').replace(/'/g,"\\'");
   const click=u=>`openStudentDetail('${u.tableId}','${openQ(u)}');setTimeout(()=>sdSwitchTab('corsi',document.querySelectorAll('.sd-tab')[1]),100)`;
 
-  // Scaduti: un rigo per studente, selezionabili
+  // Scaduti: un rigo per studente. Eliminabile solo se NON ha corsi ancora validi
   const scad=new Map();
   items.filter(i=>i.diff<0).forEach(i=>{
     const g=scad.get(i.u.tableId)||{u:i.u,corsi:[],last:i.exp};
@@ -9033,30 +9050,42 @@ function refreshDashboardExpiry(){
   });
   let html='';
   if(scad.size){
-    const rows=[...scad.values()].map(g=>{
+    const all=[...scad.values()].map(g=>{
+      const ids=_courseIdsOf(g.u);
+      g.validi=ids.filter(cid=>_courseValidFor(g.u.tableId,cid)).map(cid=>CORSI.find(c=>c.id===cid)?.name||cid);
+      return g;
+    });
+    const eliminabili=all.filter(g=>!g.validi.length), bloccati=all.filter(g=>g.validi.length);
+    const rowOf=(g,del)=>{
       const u=g.u;
-      const validi=Object.values(expiryDates[u.tableId]||{}).filter(d=>{const x=new Date(d);x.setHours(0,0,0,0);return x>=today;}).length;
       const initials=((u.nome?.[0]||'')+(u.cognome?.[0]||'')).toUpperCase()||'?';
       const corsi=[...new Set(g.corsi)].join(', ');
       return `<div class="dash-student-row" style="cursor:default">
-        <input type="checkbox" class="exp-chk" value="${u.tableId}" onchange="expSelUpdate()" style="width:17px;height:17px;flex-shrink:0;accent-color:var(--green-600);cursor:pointer">
+        ${del?`<input type="checkbox" class="exp-chk" value="${u.tableId}" onchange="expSelUpdate()" style="width:17px;height:17px;flex-shrink:0;accent-color:var(--green-600);cursor:pointer">`
+             :`<i class="ti ti-lock" title="Ha ancora corsi validi: non eliminabile" style="width:17px;flex-shrink:0;color:var(--text-muted)"></i>`}
         <div class="av" style="background:var(--red-100);color:var(--red-700);flex-shrink:0;cursor:pointer" onclick="${click(u)}">${_escH(initials)}</div>
         <div style="flex:1;min-width:0;cursor:pointer" onclick="${click(u)}">
           <div style="font-weight:600;font-size:13px">${_escH((u.nome||'')+' '+(u.cognome||''))}</div>
-          <div style="font-size:11px;color:var(--text-muted)">${_escH(corsi)}${validi?` · <b style="color:var(--amber-700)">ha ancora ${validi} corso/i valido/i</b>`:''}</div>
+          <div style="font-size:11px;color:var(--text-muted)">Scaduto: ${_escH(corsi)}${del?'':` · <b style="color:var(--green-700)">ancora valido: ${_escH(g.validi.join(', '))}</b>`}</div>
         </div>
-        <div style="text-align:right;flex-shrink:0;font-size:11px;font-weight:600;color:var(--red-700)">Scaduto il ${g.last.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}</div>
+        <div style="text-align:right;flex-shrink:0;font-size:11px;font-weight:600;color:var(--red-700)">${del?'Tutto scaduto il ':'Scaduto il '}${g.last.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}</div>
       </div>`;
-    }).join('');
-    html+=`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px">
-        <div style="font-size:12px;font-weight:600;color:var(--red-700)"><i class="ti ti-calendar-off"></i> Corsi scaduti (${scad.size} student${scad.size===1?'e':'i'})</div>
+    };
+    if(eliminabili.length){
+      html+=`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px">
+        <div style="font-size:12px;font-weight:600;color:var(--red-700)"><i class="ti ti-calendar-off"></i> Tutti i corsi scaduti — da togliere (${eliminabili.length})</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-sm" onclick="expSelAll(true)"><i class="ti ti-checks"></i> Seleziona tutti</button>
           <button class="btn btn-sm" onclick="expSelAll(false)">Deseleziona</button>
           <button class="btn btn-sm" id="exp-del-btn" disabled onclick="deleteSelectedExpired()" style="background:var(--red-700);color:#fff;border-color:var(--red-700)"><i class="ti ti-trash"></i> Elimina selezionati</button>
         </div>
       </div>
-      <div class="dash-student-rows-wrap" style="margin-bottom:14px">${rows}</div>`;
+      <div class="dash-student-rows-wrap" style="margin-bottom:14px">${eliminabili.map(g=>rowOf(g,true)).join('')}</div>`;
+    }
+    if(bloccati.length){
+      html+=`<div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin:0 0 8px"><i class="ti ti-lock"></i> Un corso scaduto, ma restano nella piattaforma per gli altri (${bloccati.length})</div>
+      <div class="dash-student-rows-wrap" style="margin-bottom:14px">${bloccati.map(g=>rowOf(g,false)).join('')}</div>`;
+    }
   }
   // In scadenza (non ancora scaduti)
   const prox=items.filter(i=>i.diff>=0);
@@ -10983,11 +11012,11 @@ async function _checkPwdResetToken(){
 
   const mieiCorsi=()=>{const pr=presets[currentUser.tableId]||{courses:[]};
     const ids=pr.courses?.length?pr.courses:(USERS.find(u=>u.tableId===currentUser.tableId)?.courses||[]);
-    return ids.map(id=>CORSI.find(c=>c.id===id)).filter(Boolean);};
+    return _validCourseIds(currentUser.tableId,ids).map(id=>CORSI.find(c=>c.id===id)).filter(Boolean);};
   function sezioni(c){
     const tid=currentUser.tableId, prog=studentProgress[tid]||{};
     const specs=CORSI_SPEC_OBBLIGATORIA.includes(c.id)
-      ? [...new Set(presets[tid]?.specs?.[c.id]||USERS.find(u=>u.tableId===tid)?.specs?.[c.id]||[])] : null;
+      ? [...new Set(presets[tid]?.specs?.[c.id]||USERS.find(u=>u.tableId===tid)?.specs?.[c.id]||[])].filter(sp=>!_keyExpired(tid,c.id+'__'+sp)) : null;
     return (specs?specs.map(sp=>[c.id+'__'+sp,c.name+' — '+sp]):[[c.id,c.name]]).map(([key,label])=>{
       const tot=getLessons(key).length, done=Math.min(tot,prog[key]?.size||0);
       return {key,label,tot,done,pct:tot?Math.round(done/tot*100):0};});
