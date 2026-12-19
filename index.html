@@ -7472,18 +7472,29 @@ function _hideWatermark(){
 
 
 // ── IMPRONTA DISPOSITIVO ────────────────────────────────────
+function _fpHash(s){
+  let h=0;
+  for(let i=0;i<s.length;i++){h=(Math.imul(31,h)+s.charCodeAt(i))|0;}
+  return Math.abs(h).toString(16).padStart(8,'0');
+}
+// Impronta del dispositivo: dipende solo dal computer (sistema e lingua), NON da schermo
+// esterno, risoluzione o fuso orario, che cambiano quando il portatile si usa in posti diversi.
 function _getDeviceFingerprint(){
-  const s = [
+  return _fpHash([
+    (navigator.language||'').split('-')[0],
+    navigator.platform||'',
+    /mobile|android|iphone|ipad/i.test(navigator.userAgent)?'mobile':'desktop'
+  ].join('|'));
+}
+// Vecchia impronta (con schermo e fuso orario): serve solo a riconoscere i dispositivi già registrati
+function _getDeviceFingerprintLegacy(){
+  return _fpHash([
     navigator.language||'',
     screen.width+'x'+screen.height,
     new Date().getTimezoneOffset(),
     navigator.platform||'',
     /mobile|android|iphone|ipad/i.test(navigator.userAgent)?'mobile':'desktop'
-  ].join('|');
-  // Hash semplice
-  let h=0;
-  for(let i=0;i<s.length;i++){h=(Math.imul(31,h)+s.charCodeAt(i))|0;}
-  return Math.abs(h).toString(16).padStart(8,'0');
+  ].join('|'));
 }
 
 // Controlla se il dispositivo è autorizzato per questo studente
@@ -7497,9 +7508,14 @@ async function _checkDeviceAuth(userId){
       return 'first_device';
     }
     const data = snap.data();
+    const legacy = _getDeviceFingerprintLegacy();
     if(data.fingerprint === fp) return 'ok';
-    if(data.pendingFingerprint === fp && data.approved) return 'ok';
-    if(data.pendingFingerprint === fp && !data.approved) return 'pending';
+    if(data.fingerprint === legacy){
+      try{ await db.collection('device_auth').doc(userId).update({fingerprint:fp}); }catch(_){}
+      return 'ok';
+    }
+    if((data.pendingFingerprint === fp || data.pendingFingerprint === legacy) && data.approved) return 'ok';
+    if((data.pendingFingerprint === fp || data.pendingFingerprint === legacy) && !data.approved) return 'pending';
     return 'new_device';
   }catch(e){ return 'ok'; } // se Firestore offline, lascia passare
 }
